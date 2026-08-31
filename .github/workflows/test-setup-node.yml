@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup Node
         uses: ./setup-node
+        id: setup
         with:
           working-directory: ${{ inputs.working-directory }}
       - name: Display Outputs
