@@ -21,8 +21,23 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup Python
         uses: ./setup-python
+        id: setup
         with:
           working-directory: ${{ inputs.working-directory }}
+      - name: Display Outputs
+        run: |
+          echo
+          echo "🔎 python-version: ${{ steps.setup.outputs.python-version }}"
+          echo "🔎 package-manager: ${{ steps.setup.outputs.package-manager }}"
+          echo "🔎 package-manager-version: ${{ steps.setup.outputs.package-manager-version }}"
+          echo "🔎 global-cache-file: ${{ steps.setup.outputs.global-cache-file }}"
+          echo "🔎 jobs-cache-file: ${{ steps.setup.outputs.jobs-cache-file }}"
+
+          if [ "${{ steps.setup.outputs.cache-hit }}" == true ]; then
+            echo "❌ On first run cache should not hit"
+            exit 1
+          fi
+        shell: bash
 
   test-cache:
     name: Test Cache
@@ -47,6 +62,11 @@ jobs:
           echo "🔎 package-manager-version: ${{ steps.setup.outputs.package-manager-version }}"
           echo "🔎 global-cache-file: ${{ steps.setup.outputs.global-cache-file }}"
           echo "🔎 jobs-cache-file: ${{ steps.setup.outputs.jobs-cache-file }}"
+
+          if [ "${{ steps.setup.outputs.cache-hit }}" != true ]; then
+            echo "❌ Cache was not hit"
+            exit 1
+          fi
         shell: bash
 
   delete-cache:
