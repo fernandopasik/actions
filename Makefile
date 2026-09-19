@@ -16,13 +16,13 @@ format-check:
 	yamlfmt -lint .
 	mdformat --check .
 
+hooks:
+	pre-commit run --all-files
+
 lint:
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	find . -type d \( -name '.venv' -o -name 'node_modules' \) -prune -o -name '*.sh' -exec shellcheck {} +
-
-hooks:
-	pre-commit run --all-files
 
 test-clean:
 	find test -type d \( -name '.venv' -o -name 'node_modules' \) -prune -exec rm -rf {} +
