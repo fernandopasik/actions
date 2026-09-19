@@ -9,6 +9,6 @@ runs:
       uses: ytanikin/PRConventionalCommits@v1
       with:
         add_label: 'false'
-        task_types: '["build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "revert", "test"]'
+        task_types: '["build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "revert", "style", "test"]'
     - name: Lint PR commits
       uses: wagoid/commitlint-github-action@v6
