@@ -20,7 +20,7 @@ format-check:
 	mdformat --check .
 
 hooks:
-	pre-commit run --all-files
+	pre-commit run --all-files --show-diff-on-failure
 
 lint:
 	yamllint .
