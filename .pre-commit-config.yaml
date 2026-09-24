@@ -39,6 +39,7 @@ repos:
       - id: check-yaml
         name: check yaml
         entry: check-yaml
+        exclude: pnpm-lock\.yaml$
         language: system
         types: [yaml]
       - id: conventional-pre-commit
