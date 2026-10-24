@@ -7,4 +7,4 @@ verify_ssl = true
 Django = ">=6.1.4"
 
 [dev-packages]
-django-stubs = ">=6.1.2"
+django-stubs = ">=6.1.3"

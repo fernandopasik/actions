@@ -1,1 +1,1 @@
-django-stubs==6.1.2
+django-stubs==6.1.3
