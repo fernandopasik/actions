@@ -1,0 +1,7 @@
+---
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Allow version tags and branches, not only commit hashes
+        '*': ref-pin

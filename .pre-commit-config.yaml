@@ -112,3 +112,11 @@ repos:
         language: system
         stages: [pre-commit, pre-push]
         types: [yaml]
+      - id: zizmor
+        name: zizmor
+        args: [--offline, --min-severity=high]
+        entry: zizmor
+        files: ^\.github/(workflows/|dependabot\.)|^\.pre-commit-config\.|(^|/)action\.
+        language: system
+        stages: [pre-commit, pre-push]
+        types: [yaml]

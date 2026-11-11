@@ -39,7 +39,7 @@ jobs:
       - name: Check Hooks
         run: make hooks
         env:
-          SKIP: actionlint,mdformat,pymarkdownlnt,yamlfmt,yamllint
+          SKIP: actionlint,mdformat,pymarkdownlnt,yamlfmt,yamllint,zizmor
 
   check-format:
     name: Check Format
