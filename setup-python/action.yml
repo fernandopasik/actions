@@ -61,16 +61,16 @@ runs:
 
         if [ -f Pipfile.lock ]; then
           CACHE_TYPE="pipenv"
-          CACHE_KEY_FILES="${{ inputs.working-directory }}/**/Pipfile.lock"
+          CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/Pipfile.lock"
           CACHE_HASH=${{ hashFiles(format('{0}/**/Pipfile.lock', inputs.working-directory)) }}
         elif [ -f poetry.lock ] || grep -q '\[tool.poetry\]' pyproject.toml 2>/dev/null; then
           CACHE_TYPE="poetry"
-          CACHE_KEY_FILES="${{ inputs.working-directory }}/**/poetry.lock"
+          CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/poetry.lock"
           CACHE_HASH=${{ hashFiles(format('{0}/**/poetry.lock', inputs.working-directory)) }}
         else
           CACHE_TYPE="pip"
-          CACHE_KEY_FILES="${{ inputs.working-directory }}/**/*requirements.txt
-          ${{ inputs.working-directory }}/**/requirements-dev.txt"
+          CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/*requirements.txt
+          ${INPUTS_WORKING_DIRECTORY}/**/requirements-dev.txt"
           CACHE_HASH=${{
             hashFiles(
               format('{0}/**/*requirements.txt', inputs.working-directory),
@@ -89,6 +89,8 @@ runs:
         echo "cache-hash=$CACHE_HASH" >> "$GITHUB_OUTPUT"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUTS_WORKING_DIRECTORY: ${{ inputs.working-directory }}
 
     - name: Load Cached Python dependencies
       uses: actions/cache@v5
