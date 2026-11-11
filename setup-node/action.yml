@@ -56,11 +56,11 @@ runs:
       run: |
         echo
         echo "📦 Detecting Node.js Package Manager"
-        CACHE_PATH=${{ inputs.working-directory }}/**/node_modules
+        CACHE_PATH=${INPUTS_WORKING_DIRECTORY}/**/node_modules
         if [ -f "yarn.lock" ]; then
           if [ -d ".yarn" ] || [ -f ".yarnrc.yml" ]; then
             PM="yarn"
-            CACHE_PATH="$CACHE_PATH$(echo -e "\n${{ inputs.working-directory }}/.yarn")"
+            CACHE_PATH="$CACHE_PATH$(echo -e "\n${INPUTS_WORKING_DIRECTORY}/.yarn")"
           else
             PM="yarn1"
           fi
@@ -91,6 +91,8 @@ runs:
         echo "::debug::Cache Paths:\n$CACHE_PATH"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUTS_WORKING_DIRECTORY: ${{ inputs.working-directory }}
 
     - name: Cache dependencies between jobs
       uses: actions/cache@v5
