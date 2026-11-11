@@ -4,6 +4,12 @@ default_stages: [pre-commit]
 repos:
   - repo: local
     hooks:
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/[^/]+\.ya?ml$
+        stages: [pre-commit, pre-push]
       - id: check-added-large-files
         name: check for added large files
         args: [--enforce-all]

@@ -23,6 +23,7 @@ hooks:
 	pre-commit run --all-files --show-diff-on-failure
 
 lint:
+	actionlint
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	find . -type d \( -name '.venv' -o -name 'node_modules' \) -prune -o -name '*.sh' -exec shellcheck {} +

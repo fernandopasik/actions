@@ -1,3 +1,4 @@
+actionlint-py==1.7.12.25
 check-jsonschema==0.40.0
 conventional-pre-commit==4.5.0
 google-yamlfmt==0.21.0
