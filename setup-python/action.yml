@@ -180,16 +180,18 @@ runs:
       if: steps.detect-cache-type.outputs.cache-type == 'pip'
       run: |
         echo
-        if [ ! -d "${{ inputs.venv-dir }}" ]; then
+        if [ ! -d "${VENV_DIR}" ]; then
           echo "🐍 Creating Python Virtual Env"
-          python -m venv ${{ inputs.venv-dir }}
+          python -m venv ${VENV_DIR}
         fi
 
-        VENV_PATH="$(realpath "${{ inputs.venv-dir }}/bin")"
+        VENV_PATH="$(realpath "${VENV_DIR}/bin")"
         echo "🐍 Adding Python Virtual Env $VENV_PATH to PATH"
         echo "$VENV_PATH" >> $GITHUB_PATH
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        VENV_DIR: ${{ inputs.venv-dir }}
 
     - name: Install Python Dependencies
       if: steps.python-cache.outputs.cache-hit != 'true'
@@ -197,7 +199,7 @@ runs:
         echo
         if [ "$CACHE_TYPE" == "pip" ]; then
           echo "🐍 Activating Python Virtual Env"
-          . ${{ inputs.venv-dir }}/bin/activate
+          . ${VENV_DIR}/bin/activate
         fi
 
         echo
@@ -220,11 +222,14 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       env:
         CACHE_TYPE: ${{ steps.detect-cache-type.outputs.cache-type }}
+        VENV_DIR: ${{ inputs.venv-dir }}
 
     - name: Calculate dependencies size
       run: |
         echo
         echo "⚖️ Calculating dependencies size"
-        du -sh ${{ inputs.venv-dir }}
+        du -sh ${VENV_DIR}
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        VENV_DIR: ${{ inputs.venv-dir }}
