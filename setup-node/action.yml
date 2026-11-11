@@ -38,13 +38,15 @@ runs:
       run: |
         echo
         echo "📦 Detecting Node.js version"
-        VERSION=$(cat .node-version 2>/dev/null || cat .nvmrc 2>/dev/null || echo "${{ inputs.node-version }}")
+        VERSION=$(cat .node-version 2>/dev/null || cat .nvmrc 2>/dev/null || echo "${INPUT_VERSION}")
         VERSION=$(echo "$VERSION" | sed 's/^v//')
         echo "📦 Detected Node.js version: $VERSION"
 
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUT_VERSION: ${{ inputs.node-version }}
 
     - name: Detect Node.js Package Manager
       id: detect-node-pm
