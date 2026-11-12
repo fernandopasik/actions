@@ -3,7 +3,8 @@ name: PR
 # yamllint disable-line rule:truthy
 on: pull_request
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   auto-review:
@@ -24,6 +25,9 @@ jobs:
     name: Check Conventional Commit in PR
     runs-on: ubuntu-latest
     if: github.actor != 'dependabot[bot]'
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
