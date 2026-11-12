@@ -180,16 +180,22 @@ runs:
 
     - name: Create Python Virtual Env
       if: steps.detect-cache-type.outputs.cache-type == 'pip'
-      run: |
+      run: | # zizmor: ignore[github-env]
         echo
         if [ ! -d "${VENV_DIR}" ]; then
           echo "🐍 Creating Python Virtual Env"
-          python -m venv ${VENV_DIR}
+          python -m venv "${VENV_DIR}"
         fi
 
         VENV_PATH="$(realpath "${VENV_DIR}/bin")"
+        # path is validated to be a single line before writing
+        if [[ "$VENV_PATH" == *[$'\n\r']* ]]; then
+          echo "::error::Python Virtual Env path must not contain line breaks"
+          exit 1
+        fi
+
         echo "🐍 Adding Python Virtual Env $VENV_PATH to PATH"
-        echo "$VENV_PATH" >> $GITHUB_PATH
+        echo "$VENV_PATH" >> "$GITHUB_PATH"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
