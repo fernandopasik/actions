@@ -114,7 +114,7 @@ repos:
         types: [yaml]
       - id: zizmor
         name: zizmor
-        args: [--offline, --min-severity=high]
+        args: [--offline, --min-severity=low]
         entry: zizmor
         files: ^\.github/(workflows/|dependabot\.)|^\.pre-commit-config\.|(^|/)action\.
         language: system

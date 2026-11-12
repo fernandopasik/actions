@@ -24,6 +24,7 @@ hooks:
 
 lint:
 	actionlint
+	zizmor --offline --min-severity=low .
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	find . -type d \( -name '.venv' -o -name 'node_modules' \) -prune -o -name '*.sh' -exec shellcheck {} +
