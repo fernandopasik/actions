@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Auto Review
-        uses: ./auto-review
+        uses: $/auto-review
 
   pr-conventional-commits:
     name: Check Conventional Commit in PR
@@ -34,4 +34,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Check Conventional Commit in PR
-        uses: ./pr-conventional-commits
+        uses: $/pr-conventional-commits

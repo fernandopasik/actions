@@ -71,7 +71,7 @@ jobs:
 
   test-setup-node-npm:
     name: Node with npm
-    uses: ./.github/workflows/test-setup-node.yml
+    uses: $/.github/workflows/test-setup-node.yml
     with:
       working-directory: ./test/setup-node/npm
     permissions:
@@ -79,7 +79,7 @@ jobs:
 
   test-setup-node-pnpm:
     name: Node with pnpm
-    uses: ./.github/workflows/test-setup-node.yml
+    uses: $/.github/workflows/test-setup-node.yml
     with:
       working-directory: ./test/setup-node/pnpm
     permissions:
@@ -87,7 +87,7 @@ jobs:
 
   test-setup-node-yarn1:
     name: Node with yarn1
-    uses: ./.github/workflows/test-setup-node.yml
+    uses: $/.github/workflows/test-setup-node.yml
     with:
       working-directory: ./test/setup-node/yarn1
     permissions:
@@ -95,7 +95,7 @@ jobs:
 
   test-setup-node-yarn:
     name: Node with yarn
-    uses: ./.github/workflows/test-setup-node.yml
+    uses: $/.github/workflows/test-setup-node.yml
     with:
       working-directory: ./test/setup-node/yarn
     permissions:
@@ -103,7 +103,7 @@ jobs:
 
   test-setup-python-pip:
     name: Python with pip
-    uses: ./.github/workflows/test-setup-python.yml
+    uses: $/.github/workflows/test-setup-python.yml
     with:
       working-directory: ./test/setup-python/pip
     permissions:
@@ -111,7 +111,7 @@ jobs:
 
   test-setup-python-pipenv:
     name: Python with pipenv
-    uses: ./.github/workflows/test-setup-python.yml
+    uses: $/.github/workflows/test-setup-python.yml
     with:
       working-directory: ./test/setup-python/pipenv
     permissions:
@@ -119,7 +119,7 @@ jobs:
 
   test-setup-python-poetry:
     name: Python with poetry
-    uses: ./.github/workflows/test-setup-python.yml
+    uses: $/.github/workflows/test-setup-python.yml
     with:
       working-directory: ./test/setup-python/poetry
     permissions:
@@ -127,7 +127,7 @@ jobs:
 
   test-setup-ansible:
     name: Test Setup Ansible
-    uses: ./.github/workflows/test-setup-ansible.yml
+    uses: $/.github/workflows/test-setup-ansible.yml
     with:
       working-directory: ./test/setup-ansible
     permissions:

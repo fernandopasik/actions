@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node
-        uses: ./setup-node
+        uses: $/setup-node
         id: setup
         with:
           working-directory: ${{ inputs.working-directory }}
@@ -55,7 +55,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node
-        uses: ./setup-node
+        uses: $/setup-node
         id: setup
         with:
           working-directory: ${{ inputs.working-directory }}

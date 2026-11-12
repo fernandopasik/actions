@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Python
-        uses: ./setup-python
+        uses: $/setup-python
         id: setup
         with:
           working-directory: ${{ inputs.working-directory }}
@@ -54,7 +54,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Python
-        uses: ./setup-python
+        uses: $/setup-python
         id: setup
         with:
           working-directory: ${{ inputs.working-directory }}
