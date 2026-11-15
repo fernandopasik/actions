@@ -180,7 +180,7 @@ runs:
 
     - name: Create Python Virtual Env
       if: steps.detect-cache-type.outputs.cache-type == 'pip'
-      run: | # zizmor: ignore[github-env]
+      run: |  # zizmor: ignore[github-env]
         echo
         if [ ! -d "${VENV_DIR}" ]; then
           echo "🐍 Creating Python Virtual Env"
