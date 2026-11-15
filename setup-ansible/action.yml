@@ -32,11 +32,13 @@ runs:
       run: |
         echo
         echo "🔑 Calculating cache key"
-        CACHE_KEY="ansible-galaxy-jobs-${{ hashFiles(format('{0}/**/requirements.yml', inputs.working-directory)) }}"
+        CACHE_KEY="ansible-galaxy-jobs-$CACHE_HASH"
         echo "🔑 Calculated cache key: $CACHE_KEY"
         echo "cache-key=$CACHE_KEY" >> "$GITHUB_OUTPUT"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        CACHE_HASH: ${{ hashFiles(format('{0}/**/requirements.yml', inputs.working-directory)) }}
 
     - name: Load Cached Ansible Galaxy dependencies
       uses: actions/cache@v5
