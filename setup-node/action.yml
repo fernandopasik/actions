@@ -174,9 +174,6 @@ runs:
         OS=${{ runner.os }}
         ARCH=${{ runner.arch }}
         ARCH_LOWER="$(echo "$ARCH" | tr '[:upper:]' '[:lower:]')"
-        PM=${{ steps.detect-node-pm.outputs.node-pm }}
-        PM_CACHE=${{ steps.detect-node-pm.outputs.node-cache }}
-        NODE_VERSION=${{ steps.detect-version-to-install.outputs.version }}
 
         GLOBAL_CACHE=node-cache-$OS-$ARCH_LOWER-$PM_CACHE-$CACHE_HASH
         JOBS_CACHE=setup-node-$NODE_VERSION-internal-$OS-$ARCH-$PM-$CACHE_HASH
@@ -189,6 +186,9 @@ runs:
       shell: bash
       env:
         CACHE_HASH: ${{ hashFiles(format('{0}/{1}', inputs.working-directory, steps.detect-node-pm.outputs.node-lock))}}
+        NODE_VERSION: ${{ steps.detect-version-to-install.outputs.version }}
+        PM: ${{ steps.detect-node-pm.outputs.node-pm }}
+        PM_CACHE: ${{ steps.detect-node-pm.outputs.node-cache }}
 
     - name: Install Dependencies
       if: steps.node-modules-cache.outputs.cache-hit != 'true'
