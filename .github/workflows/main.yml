@@ -75,7 +75,7 @@ jobs:
     with:
       working-directory: ./test/setup-node/npm
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-node-pnpm:
     name: Node with pnpm
@@ -83,7 +83,7 @@ jobs:
     with:
       working-directory: ./test/setup-node/pnpm
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-node-yarn1:
     name: Node with yarn1
@@ -91,7 +91,7 @@ jobs:
     with:
       working-directory: ./test/setup-node/yarn1
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-node-yarn:
     name: Node with yarn
@@ -99,7 +99,7 @@ jobs:
     with:
       working-directory: ./test/setup-node/yarn
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-python-pip:
     name: Python with pip
@@ -107,7 +107,7 @@ jobs:
     with:
       working-directory: ./test/setup-python/pip
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-python-pipenv:
     name: Python with pipenv
@@ -115,7 +115,7 @@ jobs:
     with:
       working-directory: ./test/setup-python/pipenv
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-python-poetry:
     name: Python with poetry
@@ -123,7 +123,7 @@ jobs:
     with:
       working-directory: ./test/setup-python/poetry
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
 
   test-setup-ansible:
     name: Test Setup Ansible
@@ -131,4 +131,4 @@ jobs:
     with:
       working-directory: ./test/setup-ansible
     permissions:
-      actions: write
+      actions: write  # delete the caches created by the test
