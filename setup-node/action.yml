@@ -171,8 +171,8 @@ runs:
       id: output-cache-files
       run: |
         echo
-        OS=${{ runner.os }}
-        ARCH=${{ runner.arch }}
+        OS="$RUNNER_OS"
+        ARCH="$RUNNER_ARCH"
         ARCH_LOWER="$(echo "$ARCH" | tr '[:upper:]' '[:lower:]')"
 
         GLOBAL_CACHE=node-cache-$OS-$ARCH_LOWER-$PM_CACHE-$CACHE_HASH
