@@ -83,9 +83,6 @@ jobs:
       - name: Delete github cache
         run: |
           echo
-          PYTHON_GLOBAL_CACHE=${{ needs.test-cache.outputs.python-global-cache-file }}
-          PYTHON_JOBS_CACHE=${{ needs.test-cache.outputs.python-jobs-cache-file }}
-          ANSIBLE_JOBS_CACHE=${{ needs.test-cache.outputs.ansible-jobs-cache-key }}
           echo "❌ Deleting cache key: $PYTHON_JOBS_CACHE"
           gh cache delete "$PYTHON_JOBS_CACHE"
           echo "❌ Deleting cache key: $PYTHON_GLOBAL_CACHE"
@@ -95,3 +92,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHON_GLOBAL_CACHE: ${{ needs.test-cache.outputs.python-global-cache-file }}
+          PYTHON_JOBS_CACHE: ${{ needs.test-cache.outputs.python-jobs-cache-file }}
+          ANSIBLE_JOBS_CACHE: ${{ needs.test-cache.outputs.ansible-jobs-cache-key }}
