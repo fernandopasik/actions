@@ -71,12 +71,7 @@ runs:
           CACHE_TYPE="pip"
           CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/*requirements.txt
           ${INPUTS_WORKING_DIRECTORY}/**/requirements-dev.txt"
-          CACHE_HASH=${{
-            hashFiles(
-              format('{0}/**/*requirements.txt', inputs.working-directory),
-              format('{0}/**/requirements-dev.txt', inputs.working-directory)
-            )
-          }}
+          CACHE_HASH="$PIP_HASH"
         fi
 
         echo "💾 Detected Python cache type: $CACHE_TYPE"
@@ -93,6 +88,13 @@ runs:
         INPUTS_WORKING_DIRECTORY: ${{ inputs.working-directory }}
         PIPENV_HASH: ${{ hashFiles(format('{0}/**/Pipfile.lock', inputs.working-directory)) }}
         POETRY_HASH: ${{ hashFiles(format('{0}/**/poetry.lock', inputs.working-directory)) }}
+        PIP_HASH: >-
+          ${{
+            hashFiles(
+              format('{0}/**/*requirements.txt', inputs.working-directory),
+              format('{0}/**/requirements-dev.txt', inputs.working-directory)
+            )
+          }}
 
     - name: Load Cached Python dependencies
       uses: actions/cache@v5
