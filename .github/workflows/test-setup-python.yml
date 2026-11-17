@@ -86,12 +86,12 @@ jobs:
       - name: Delete github cache
         run: |
           echo
-          GLOBAL_CACHE=${{ needs.test-cache.outputs.global-cache-file }}
-          JOBS_CACHE=${{ needs.test-cache.outputs.jobs-cache-file }}
-          echo "❌ Deleting cache key: $JOBS_CACHE"
-          gh cache delete "$JOBS_CACHE"
-          echo "❌ Deleting cache key: $GLOBAL_CACHE"
-          gh cache delete "$GLOBAL_CACHE"
+          echo "❌ Deleting cache key: $PYTHON_JOBS_CACHE_FILE"
+          gh cache delete "$PYTHON_JOBS_CACHE_FILE"
+          echo "❌ Deleting cache key: $PYTHON_GLOBAL_CACHE_FILE"
+          gh cache delete "$PYTHON_GLOBAL_CACHE_FILE"
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHON_GLOBAL_CACHE_FILE: ${{ needs.test-cache.outputs.global-cache-file }}
+          PYTHON_JOBS_CACHE_FILE: ${{ needs.test-cache.outputs.jobs-cache-file }}
