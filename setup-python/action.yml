@@ -62,11 +62,11 @@ runs:
         if [ -f Pipfile.lock ]; then
           CACHE_TYPE="pipenv"
           CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/Pipfile.lock"
-          CACHE_HASH=${{ hashFiles(format('{0}/**/Pipfile.lock', inputs.working-directory)) }}
+          CACHE_HASH="$PIPENV_HASH"
         elif [ -f poetry.lock ] || grep -q '\[tool.poetry\]' pyproject.toml 2>/dev/null; then
           CACHE_TYPE="poetry"
           CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/poetry.lock"
-          CACHE_HASH=${{ hashFiles(format('{0}/**/poetry.lock', inputs.working-directory)) }}
+          CACHE_HASH="$POETRY_HASH"
         else
           CACHE_TYPE="pip"
           CACHE_KEY_FILES="${INPUTS_WORKING_DIRECTORY}/**/*requirements.txt
@@ -91,6 +91,8 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       env:
         INPUTS_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        PIPENV_HASH: ${{ hashFiles(format('{0}/**/Pipfile.lock', inputs.working-directory)) }}
+        POETRY_HASH: ${{ hashFiles(format('{0}/**/poetry.lock', inputs.working-directory)) }}
 
     - name: Load Cached Python dependencies
       uses: actions/cache@v5
