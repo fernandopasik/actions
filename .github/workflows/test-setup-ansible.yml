@@ -57,17 +57,27 @@ jobs:
       - name: Display Outputs
         run: |
           echo
-          echo "🔎 python-version: ${{ steps.setup-python.outputs.python-version }}"
-          echo "🔎 package-manager: ${{ steps.setup-python.outputs.package-manager }}"
-          echo "🔎 package-manager-version: ${{ steps.setup-python.outputs.package-manager-version }}"
-          echo "🔎 global-cache-file: ${{ steps.setup-python.outputs.global-cache-file }}"
-          echo "🔎 jobs-cache-file: ${{ steps.setup-python.outputs.jobs-cache-file }}"
+          echo "🔎 python-version: ${PYTHON_VERSION}"
+          echo "🔎 package-manager: ${PYTHON_PACKAGE_MANAGER}"
+          echo "🔎 package-manager-version: ${PYTHON_PACKAGE_MANAGER_VERSION}"
+          echo "🔎 global-cache-file: ${PYTHON_GLOBAL_CACHE_FILE}"
+          echo "🔎 jobs-cache-file: ${PYTHON_JOBS_CACHE_FILE}"
 
-          echo "🔎 ansible-version: ${{ steps.setup-ansible.outputs.ansible-version }}"
-          echo "🔎 ansible-lint-version: ${{ steps.setup-ansible.outputs.ansible-lint-version }}"
-          echo "🔎 ansible-galaxy-version: ${{ steps.setup-ansible.outputs.ansible-galaxy-version }}"
-          echo "🔎 ansible-jobs-cache-key: ${{ steps.setup-ansible.outputs.jobs-cache-key }}"
+          echo "🔎 ansible-version: ${ANSIBLE_VERSION}"
+          echo "🔎 ansible-lint-version: ${ANSIBLE_LINT_VERSION}"
+          echo "🔎 ansible-galaxy-version: ${ANSIBLE_GALAXY_VERSION}"
+          echo "🔎 ansible-jobs-cache-key: ${ANSIBLE_JOBS_CACHE_KEY}"
         shell: bash
+        env:
+          PYTHON_VERSION: ${{ steps.setup-python.outputs.python-version }}
+          PYTHON_PACKAGE_MANAGER: ${{ steps.setup-python.outputs.package-manager }}
+          PYTHON_PACKAGE_MANAGER_VERSION: ${{ steps.setup-python.outputs.package-manager-version }}
+          PYTHON_GLOBAL_CACHE_FILE: ${{ steps.setup-python.outputs.global-cache-file }}
+          PYTHON_JOBS_CACHE_FILE: ${{ steps.setup-python.outputs.jobs-cache-file }}
+          ANSIBLE_VERSION: ${{ steps.setup-ansible.outputs.ansible-version }}
+          ANSIBLE_LINT_VERSION: ${{ steps.setup-ansible.outputs.ansible-lint-version }}
+          ANSIBLE_GALAXY_VERSION: ${{ steps.setup-ansible.outputs.ansible-galaxy-version }}
+          ANSIBLE_JOBS_CACHE_KEY: ${{ steps.setup-ansible.outputs.jobs-cache-key }}
 
   delete-cache:
     name: Delete Cache
