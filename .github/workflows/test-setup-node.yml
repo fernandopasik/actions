@@ -28,18 +28,25 @@ jobs:
       - name: Display Outputs
         run: |
           echo
-          echo "🔎 node-version: ${{ steps.setup.outputs.node-version }}"
-          echo "🔎 package-manager: ${{ steps.setup.outputs.package-manager }}"
-          echo "🔎 package-manager-version: ${{ steps.setup.outputs.package-manager-version }}"
-          echo "🔎 cache-hit: ${{ steps.setup.outputs.cache-hit }}"
-          echo "🔎 global-cache-file: ${{ steps.setup.outputs.global-cache-file }}"
-          echo "🔎 jobs-cache-file: ${{ steps.setup.outputs.jobs-cache-file }}"
+          echo "🔎 node-version: ${NODE_VERSION}"
+          echo "🔎 package-manager: ${PACKAGE_MANAGER}"
+          echo "🔎 package-manager-version: ${PACKAGE_MANAGER_VERSION}"
+          echo "🔎 cache-hit: ${CACHE_HIT}"
+          echo "🔎 global-cache-file: ${GLOBAL_CACHE_FILE}"
+          echo "🔎 jobs-cache-file: ${JOBS_CACHE_FILE}"
 
-          if [ "${{ steps.setup.outputs.cache-hit }}" == true ]; then
+          if [ "${CACHE_HIT}" == true ]; then
             echo "❌ On first run cache should not hit"
             exit 1
           fi
         shell: bash
+        env:
+          NODE_VERSION: ${{ steps.setup.outputs.node-version }}
+          PACKAGE_MANAGER: ${{ steps.setup.outputs.package-manager }}
+          PACKAGE_MANAGER_VERSION: ${{ steps.setup.outputs.package-manager-version }}
+          CACHE_HIT: ${{ steps.setup.outputs.cache-hit }}
+          GLOBAL_CACHE_FILE: ${{ steps.setup.outputs.global-cache-file }}
+          JOBS_CACHE_FILE: ${{ steps.setup.outputs.jobs-cache-file }}
 
   test-cache:
     name: Test Cache
@@ -61,18 +68,25 @@ jobs:
       - name: Display Outputs
         run: |
           echo
-          echo "🔎 node-version: ${{ steps.setup.outputs.node-version }}"
-          echo "🔎 package-manager: ${{ steps.setup.outputs.package-manager }}"
-          echo "🔎 package-manager-version: ${{ steps.setup.outputs.package-manager-version }}"
-          echo "🔎 cache-hit: ${{ steps.setup.outputs.cache-hit }}"
-          echo "🔎 global-cache-file: ${{ steps.setup.outputs.global-cache-file }}"
-          echo "🔎 jobs-cache-file: ${{ steps.setup.outputs.jobs-cache-file }}"
+          echo "🔎 node-version: ${NODE_VERSION}"
+          echo "🔎 package-manager: ${PACKAGE_MANAGER}"
+          echo "🔎 package-manager-version: ${PACKAGE_MANAGER_VERSION}"
+          echo "🔎 cache-hit: ${CACHE_HIT}"
+          echo "🔎 global-cache-file: ${GLOBAL_CACHE_FILE}"
+          echo "🔎 jobs-cache-file: ${JOBS_CACHE_FILE}"
 
-          if [ "${{ steps.setup.outputs.cache-hit }}" != true ]; then
+          if [ "${CACHE_HIT}" != true ]; then
             echo "❌ Cache was not hit"
             exit 1
           fi
         shell: bash
+        env:
+          NODE_VERSION: ${{ steps.setup.outputs.node-version }}
+          PACKAGE_MANAGER: ${{ steps.setup.outputs.package-manager }}
+          PACKAGE_MANAGER_VERSION: ${{ steps.setup.outputs.package-manager-version }}
+          CACHE_HIT: ${{ steps.setup.outputs.cache-hit }}
+          GLOBAL_CACHE_FILE: ${{ steps.setup.outputs.global-cache-file }}
+          JOBS_CACHE_FILE: ${{ steps.setup.outputs.jobs-cache-file }}
 
   delete-cache:
     name: Delete Cache
@@ -88,12 +102,12 @@ jobs:
       - name: Delete github cache
         run: |
           echo
-          echo "❌ Deleting cache key: $NODE_JOBS_CACHE_FILE"
-          gh cache delete "$NODE_JOBS_CACHE_FILE"
-          echo "❌ Deleting cache key: $NODE_GLOBAL_CACHE_FILE"
-          gh cache delete "$NODE_GLOBAL_CACHE_FILE"
+          echo "❌ Deleting cache key: $JOBS_CACHE_FILE"
+          gh cache delete "$JOBS_CACHE_FILE"
+          echo "❌ Deleting cache key: $GLOBAL_CACHE_FILE"
+          gh cache delete "$GLOBAL_CACHE_FILE"
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          NODE_GLOBAL_CACHE_FILE: ${{ needs.test-cache.outputs.global-cache-file }}
-          NODE_JOBS_CACHE_FILE: ${{ needs.test-cache.outputs.jobs-cache-file }}
+          GLOBAL_CACHE_FILE: ${{ needs.test-cache.outputs.global-cache-file }}
+          JOBS_CACHE_FILE: ${{ needs.test-cache.outputs.jobs-cache-file }}
