@@ -24,7 +24,7 @@ hooks:
 
 lint:
 	actionlint
-	zizmor --min-severity=low --offline --persona=pedantic .
+	zizmor --offline --persona=pedantic .
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	find . -type d \( -name '.venv' -o -name 'node_modules' \) -prune -o -name '*.sh' -exec shellcheck {} +
